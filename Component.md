@@ -33,6 +33,10 @@ setState() 함수를 사용하는 이유는 "리액트 엔진이 state의 변경
 만약 출력 검증 없이 함수가 호출될때마다 새롭게 화면을 출력하고 싶다면, 클래스 인스턴스 변수와 화면을 강제로 출력해주는 forceUpdate() 함수를 사용할 수 있다. 
 하지만 해당 방법은 리액트 성능에 제약이 있으므로, 매번 새롭게 화면을 출력해야 되는 경우가 아니면 가급적 사용하지 않기를 권고한다. 
 
+
+***
+
+
 ### 컴포넌트의 생명주기
  - 컴포넌트의 생성부터 소멸까지의 과정 (LifeCycle)
 
@@ -98,3 +102,36 @@ forceUpdate() 함수를 사용하여 화면을 호출하면, 이 함수는 호�
 # componentWillUnmount() 함수
 컴포넌트가 소멸직전에 호출되는 함수
 보통 컴포넌트에서 감시하고 있는 작업들을 해제할 때 필요한 함수로, 해제 작업이 생략되면 메모리 누수 현상이 발생할 수 있음. 
+
+
+***
+
+
+### 클래스형 컴포넌트
+리액트 생명주기 함수와 컴포넌트 구성 요소를 모두 포함
+Component, PureComponent 차이점과 장단점 
+
+## Component
+state와 생명주기 함수가 들어가 있는 구조의 컴포넌트를 만들때 사용.
+```
+ex)
+import React from 'react';
+class MyComponent extends React.Component {
+ constructor(props) {
+  super(props);
+  console.log('생성 함수');
+ } 
+ componentDidMount() {// 상속받은 생명주기 함수 }
+ myMethod() { // 추가 확장 함수 }
+ render() { // 상속받은 화면 출력 함수 }
+}
+export default MyComponent;
+```
+
+## PureComponent
+Component 클래스를 상속받은 클래스. 
+PureComponent 클래스는 shouldComponentUpdate() 함수를 '얕은 비교'를 하도록 재정의함.즉, PureComponent 클래스로 만들어진 컴포넌트는 '얕은 비교를 통해 데이터가 변경된 경우'에만 render() 함수를 호출.
+반명 Component 클래스로 만들어진 컴포넌트는 항상 render() 함수를 호출
+
+
+## PureComponent
