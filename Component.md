@@ -33,3 +33,27 @@ setState() 함수를 사용하는 이유는 "리액트 엔진이 state의 변경
 만약 출력 검증 없이 함수가 호출될때마다 새롭게 화면을 출력하고 싶다면, 클래스 인스턴스 변수와 화면을 강제로 출력해주는 forceUpdate() 함수를 사용할 수 있다. 
 하지만 해당 방법은 리액트 성능에 제약이 있으므로, 매번 새롭게 화면을 출력해야 되는 경우가 아니면 가급적 사용하지 않기를 권고한다. 
 
+### 컴포넌트의 생명주기
+ - 컴포넌트의 생성부터 소멸까지의 과정 (LifeCycle)
+
+## 생명주기 함수 
+render()를 포함하여 총 8종의 함수가 있으며, 이는 리액트 엔진에서 자동으로 호출.
+
+* 생성
+  * constructor
+  * getDerivedStateFromProp
+  * render 
+  * (웹 문서에 출력. DOM 함수 사용 가능 시점)
+  * componentDidMount (Props 변경 또는 setState 호출)
+* 갱신
+  * getDerivedStateFromProp
+  * shouldComponentUpdate (true일 때 갱신) 
+  * render
+  * (DOM 정보 접근 가능)
+  * getSnapshotBeforUpdate
+  * (DOM 정보 변경 가능)
+  * componentDidupdate
+* 소멸
+  * (DOM 접근 가능)
+  * componentWillUnmount
+  * (컴포넌트 및 내부 인스턴스 모두 해제)
