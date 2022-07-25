@@ -5,6 +5,6 @@
 
 * [[react installation]]
 * [[array function (배열 함수)]]
-* [[async function]]
+* [[async function (비동기 함수)]]
 
 </details>
