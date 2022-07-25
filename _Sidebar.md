@@ -4,7 +4,7 @@
 <summary> intro </summary>
 
 * [[react installation]]
-* [[array function]]
+* [[array function (배열 함수)]]
 * [[async function]]
 
 </details>
