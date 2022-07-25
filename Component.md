@@ -57,3 +57,44 @@ render()를 포함하여 총 8종의 함수가 있으며, 이는 리액트 엔�
   * (DOM 접근 가능)
   * componentWillUnmount
   * (컴포넌트 및 내부 인스턴스 모두 해제)
+
+# constructor(props) 함수
+맨 처음에 생성될 때 한번만 호출되는 생성자. 상태(state 또는 객체 변수)를 선언할 때 사용된다.
+constructor() 함수를 정의할 때는 **항상 super() 함수를 가장 위에 호출**해야 한다. 
+(super() 함수에는 프로퍼티와 생명 주기 상태 등을 초기화하는 중요한 과정을 포함하고 있기 때문)
+```
+...
+constructor(props) {
+  super(props);
+  // 이후 추가적인 state 데이터 혹은 변수를 선언
+}
+```
+
+# render() 함수
+데이터가 변경되어 새 화면을 그려야 할 때 자동으로 호출되는 함수.
+
+# static getDerivedStateFromProps(props, state) 함수
+정적함수로, 함수 안에서 this.props나 this.state와 같은 방법으로 프로퍼티나 state값에 접근할 수 없다.
+만약 각 값에 접근해야 하는 경우 반드시 인자로 전달된 props, state를 이용 (이때 props는 상위 컴포넌트에서 전달된 값이며, state는 현재 컴포넌트의 state 값)
+이 함수는 상위 컴포넌트에서 전달받은 프로퍼티로 state값을 연동할 때 주로 사용되며, 반환값으로 state를 변경한다. 
+
+# componentDidMount() 함수
+render() 함수가 jsx를 화면에 그린 이후에 호출되는 함수. 만약 컴포넌트가 화면에 모두 표현된 이후 해야하는 작업들은 이곳에서 수행한다. 
+
+# shouldComponentUpdate(nextProps, nextState) 함수 
+프로퍼티를 변경하거나 setState() 함수를 호출하여 state 값을 변경하면, **'화면을 새로 출력해야 하는지 판단'**하는 함수
+데이터 변화를 비교하는 작업을 포함하므로 리액트 성능에 영향을 많이 준다. (화면 변경을 위해 검증 작업을 해야하는 경우, 이 함수를 사용) 
+forceUpdate() 함수를 사용하여 화면을 호출하면, 이 함수는 호출되지 않는다. 
+
+# getSnapshotBeforeUpdate(prevProps, prevState) 함수 
+컴포넌트의 변경된 내용이 가상 화면에 완성된 이후 호출되는 함수. 컴포넌트가 화면에 실제로 출력되기 전에 호출되므로 
+화면에 출력될 엘리먼트의 크기 또는 스크롤 위치 등의 **DOM 정보에 접근할 때 사용한다.**
+
+# componentDidUpdate(prevProps, prevState, snapshot) 함수
+컴포넌트가 실제 화면에 출력된 이후 호출되는 함수.
+부모 컴포넌트로부터 전달된 이전 프로퍼티와 이전 state값과 함께 getSnapshotBeforeUpdate() 함수에서 반환된 값을 인자로 받음. 
+이 값을 이용하여 스크롤 위치를 옮기거나 커서를 이동시키는 등의 **DOM 정보를 변경할 때 사용한다. **
+
+# componentWillUnmount() 함수
+컴포넌트가 소멸직전에 호출되는 함수
+보통 컴포넌트에서 감시하고 있는 작업들을 해제할 때 필요한 함수로, 해제 작업이 생략되면 메모리 누수 현상이 발생할 수 있음. 
