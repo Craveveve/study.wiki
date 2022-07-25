@@ -164,6 +164,7 @@ const todos = todoList.map(todo => <div>{todo.taskName}</div>);
 컴포넌트 형태의 JSX로 변경할 수도 있음. 
 ```
 const todos = todoList.map(todo => <TodoTask />);
+
 // 결과 
 // [<TodoTask />, <TodoTask />]
 ```
@@ -175,6 +176,7 @@ const todoList = [
   { taskName: '공부', finished: true },
 ];
 const todos = todoList.map(todo => <TodoTask taskName={todo.taskName} />);
+
 // 결과
 // [<TodoTask taskName="빨래"/>, <TodoTask taskName="공부" />]
 ```
