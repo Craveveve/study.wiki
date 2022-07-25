@@ -134,4 +134,11 @@ PureComponent 클래스는 shouldComponentUpdate() 함수를 '얕은 비교'를 
 반명 Component 클래스로 만들어진 컴포넌트는 항상 render() 함수를 호출
 
 
-## PureComponent
+
+***
+
+
+### 함수형 컴포넌트
+state가 없는 함수형 컴포넌트 (stateless Functional Component; SFC)
+함수와 동일한 구조를 가지며, 데이터(프로퍼티, 컨텍스트)를 받아 출력할 컴포넌트(JSX)를 출력 
+
