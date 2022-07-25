@@ -1,5 +1,5 @@
-### React
+### Study
 <details>
-<summary> 배열 함수 </summary>
+<summary> React </summary>
 * [[array function]]
 </details>
