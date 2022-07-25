@@ -5,5 +5,6 @@
 
 * [[react installation]]
 * [[array function]]
+* [[async function]]
 
 </details>
