@@ -143,3 +143,39 @@ state가 없는 함수형 컴포넌트 (stateless Functional Component; SFC) <br
 함수와 동일한 구조를 가지며, 데이터(프로퍼티, 컨텍스트)를 받아 출력할 컴포넌트(JSX)를 출력 <br>
 **state와 생명 주기 함수를 사용할 수 없어 단순한 구조의 UI 컴포넌트를 제작할 때 많이 사용**됨
 
+# 배열 컴포넌트
+자바스크립트의 배열은 다양한 자료형을 저장할 수 있다. <br>
+이를 이용하면, XML과 JSX도 배열에 저장이 가능하다. <br>
+```
+const componentList = [<MyComponent />, <MySecondComponent />, <b>Hi</b>];
+```
+map() 함수를 응용하면 배열로 저장된 데이터를 바로 JSX로 변경할 수 있다. 이를 통해 여러 화면을 손쉽게 출력이 가능 <br>
+```
+const todoList = [
+ { taskName: '빨래', finished: false },
+ { taskName: '공부', finished: true },
+];
+const todos = todoList.map(todo => <div>{todo.taskName}</div>);
+
+// 결과 
+// [<div>빨래</div>, <div>공부</div>]
+```
+
+컴포넌트 형태의 JSX로 변경할 수도 있음. 
+```
+const todos = todoList.map(todo => <TodoTask />);
+// 결과 
+// [<TodoTask />, <TodoTask />]
+```
+
+배열 데이터를 컴포넌트의 프로퍼티에 전달할 수도 있음. map() 함수를 응용하면 반복 작업을 쉽게 가능
+```
+const todoList = [
+  { taskName: '빨래', finished: false },
+  { taskName: '공부', finished: true },
+];
+const todos = todoList.map(todo => <TodoTask taskName={todo.taskName} />);
+// 결과
+// [<TodoTask taskName="빨래"/>, <TodoTask taskName="공부" />]
+```
+
