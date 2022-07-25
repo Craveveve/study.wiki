@@ -1,6 +1,7 @@
 ### Study
+## React 
 <details>
-<summary> React </summary>
+<summary> intro </summary>
 * [[react installation]]
 * [[array function]]
 </details>
