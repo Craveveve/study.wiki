@@ -181,3 +181,32 @@ const todos = todoList.map(todo => <TodoTask taskName={todo.taskName} />);
 // [<TodoTask taskName="빨래"/>, <TodoTask taskName="공부" />]
 ```
 
+배열 컴포넌트의 경우 배열 요소의 개수만큼 반복하므로, 성능에 영향을 많이 미친다.<br>
+따라서 **배열 컴포넌트에는 키값을 key로 반드시 정의해주성야 한다.** <br>
+키 값을 정의하여 출력한 배열 컴포넌트는 다시 출력해야 하는 경우, 리액트 엔진이 기존의 컴포넌트를 재활용하여 성능을 높일 수 있기 때문.<br>
+```
+ex) 
+
+render(){
+  const todoList = [
+    { taskName: "빨래", finished: false },
+    { taskName: "공부", finished: true },
+  ];
+  return (
+    <div>
+      {todoList.map((todo, i) => <div key={`tl_${i}`}>{todo.taskName}</div>)}
+    </div>
+  );
+}
+```
+이 경우, 만약 filter(..) 함수를 추가하여 배열 항목에서 finished의 값이 false인 항목을 제외하는 등, 항목을 변형하는 경우<br>
+인덱스 번호를 키로 사용한다면 키 값이 함께 변경되는 문제가 발생한다.<br>
+```
+{todoList.filter(todo => todo.finished).map((todo, i) => (
+  <div key={`tl${i}`}>{todo.taskName}<>/div>
+))}
+```
+
+위 경우에 '공부하기'의 키 값은 tl_1에서 tl_0으로 변경된다. 그러면 리액트가 해당 항목의 컴포넌트를 재활용하지 못하고 새로 그리게 되어 '비효율 문제'가 발생한다.<br>
+문제를 해결하려면 키 값으로 고유한 배열 항목을 사용하면 된다.<br>
+
