@@ -8,5 +8,6 @@
 * [[async function (비동기 함수)]]
 * [[debounce / throttle]]
 * [[Component]]
+* [[하이오더 컴포넌트]]
 
 </details>
